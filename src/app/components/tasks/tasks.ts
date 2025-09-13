@@ -4,10 +4,11 @@ import {TASKS} from '../../mock-tasks';
 import { NgFor } from '@angular/common';
 import { TaskItem } from '../task-item/task-item';
 import { TaskService } from '../../services/task.service';
+import { AddTask } from '../add-task/add-task';
 
 @Component({
   selector: 'app-tasks',
-  imports: [NgFor, TaskItem],
+  imports: [NgFor, TaskItem, AddTask],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css'
 })
@@ -30,6 +31,10 @@ export class Tasks implements OnInit {
   toggleReminder(task: Task) {
     task.reminder = !task.reminder;
     this.taskService.updateTaskReminder(task).subscribe();
+  }
+
+  addTask(task: Task) {
+    this.taskService.addTask(task).subscribe((task) => this.tasks.push(task));
   }
 
 }
