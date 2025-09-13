@@ -25,6 +25,7 @@ export class AddTask implements OnInit  {
   onSubmit() {
     if(!this.text) {
       alert("Please add a task");
+      return;
     }
 
     const newTask = {
@@ -34,7 +35,7 @@ export class AddTask implements OnInit  {
     }
     
     this.onAddTask.emit(newTask);
-    
+
     this.text = "";
     this.day= "";
     this.reminder = false;
