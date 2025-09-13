@@ -4,6 +4,12 @@ import {HttpClient, HttpHeaders} from '@angular/common/http'
 
 import {Task} from '../Task';
 
+const httpOptions = {
+  headers: new HttpHeaders({
+    'Content-Type': 'application-json'
+  })
+};
+
 //What is Injectable
 @Injectable({
   providedIn: 'root'
@@ -23,6 +29,11 @@ export class TaskService {
   deleteTask(task: Task): Observable<Task> {
     const url = `${this.apiUrl}/${task.id}`
     return this.http.delete<Task>(url);
+  }
+
+  updateTaskReminder(task: Task): Observable<Task> {
+    const url = `${this.apiUrl}/${task.id}`
+    return this.http.put<Task>(url, task, httpOptions);
   }
   
 }
