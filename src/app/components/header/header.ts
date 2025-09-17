@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Button } from '../button/button';
 import { CommonModule } from '@angular/common';
+import { UiService } from '../../services/ui.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -11,9 +13,12 @@ import { CommonModule } from '@angular/common';
 export class Header implements OnInit {
 
   protected readonly title : string = "Task Tracker";
+  showAddTask!: boolean;
+  subscription!: Subscription;
 
-  constructor() {
 
+  constructor(private uiService: UiService) {
+    this.subscription = this.uiService.onToggle().subscribe((value) => this.showAddTask = value);
   }
 
   //This is life cycle method
@@ -22,7 +27,7 @@ export class Header implements OnInit {
   }
 
   toggleAddTask() {
-    console.log("toggle");
+    this.uiService.toggleAddTask();
   }
 
 }
